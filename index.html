@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Korseja – korset və alt geyimləri</title>
 <meta name="description" content="Korseja – korset və qadın alt geyimləri. WhatsApp ilə sifariş.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--fg:#141414;--mute:#6f6f6f;--line:#e8e8e8;--soft:#f5f4f3;--sale:#c4233c;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#121212;--fg:#f2f2f2;--mute:#a0a0a0;--line:#2b2b2b;--soft:#1d1d1d;--sale:#ff6b7f;color-scheme:dark}}
+:root{--bg:#f2efe9;--fg:#141210;--mute:#6b6762;--line:#dcd6cc;--soft:#f2efe9;--band:#e7e0d6;--sale:#7a1c27;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
@@ -44,28 +44,57 @@ dialog::backdrop{background:#0008}
 .main{display:block;width:100%;padding:13px;background:var(--fg);color:var(--bg);text-align:center;font-weight:700;margin-top:10px;border:0}
 .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .x{float:right;border:0;font-size:20px;margin-bottom:8px}
+body{font-family:Montserrat,-apple-system,Arial,sans-serif}
+.wrap{padding:0 22px}
+header{border:0}
+.top{display:grid;grid-template-columns:1fr auto 1fr;height:66px}
+.top>div{display:flex;gap:6px}.top>div:last-child{justify-content:flex-end}
+.top button{padding:6px;display:flex;position:relative}
+svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8}
+.logo{font-family:"Playfair Display",Georgia,serif;font-size:27px;letter-spacing:.01em}
+#count{position:absolute;top:0;right:0;font-size:10px;font-weight:700}
+.band{background:var(--band);overflow:hidden;white-space:nowrap;padding:13px 0;font-size:11px;font-weight:600;letter-spacing:.12em}
+.band div{display:inline-block;animation:run 20s linear infinite}
+.band span{padding:0 14px}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.band div{animation:none}}
+.chips{gap:28px;border-bottom:2px solid var(--line);padding:18px 0 0;margin-bottom:16px}
+.chips button,.chips .on{border:0;border-radius:0;background:none;color:var(--mute);padding:0 2px 12px;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:500}
+.chips .on{color:var(--fg);font-weight:700;box-shadow:inset 0 -2px var(--fg)}
+.bar{color:var(--fg);letter-spacing:.12em;margin-bottom:22px}
+.bar button,.bar select{border:0;background:none;letter-spacing:.12em;text-transform:uppercase;font-size:12px;padding:6px 0}
+.grid{gap:40px 22px}
+.card{min-width:0}
+.img{background:none;aspect-ratio:1}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;height:100%;scrollbar-width:none}
+.slides img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:start;mix-blend-mode:multiply}
+.badge{left:auto;right:0;top:0;padding:6px 10px;border-radius:5px;font-size:12px}
+.track{height:2px;background:var(--line);margin:8px 0 14px}.track i{display:block;height:100%;background:var(--fg)}
+.brand{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h3{font-size:14px;font-weight:400;margin:4px 0 10px}
+.dots{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:12px;margin-bottom:10px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;border:1px solid #0003}
+.price{font-size:16px;font-weight:500}.price b{color:var(--fg);font-weight:500}
+.link{display:block;width:100%;border:0;border-bottom:1px solid var(--line);padding:12px 0;text-align:left}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <div class="top">
-    <a class="logo" href="#">KORSEJA</a>
-    <button id="cartBtn">Səbət (<span id="count">0</span>)</button>
-  </div>
-  <nav><a href="#rules" id="rulesBtn">Sifariş qaydaları</a><a class="walink">Bizimlə əlaqə</a></nav>
+<header><div class="wrap top">
+  <div><button id="menuBtn" aria-label="Menyu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+  <a class="logo" href="#">KORSEJA</a>
+  <div><button id="searchBtn" aria-label="Axtarış"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5"/></svg></button>
+  <button id="cartBtn" aria-label="Səbət"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM9 8V6a3 3 0 016 0v2"/></svg><span id="count"></span></button></div>
 </div></header>
-
-<div class="wrap trust"><div>Pulsuz<br>çatdırılma</div><div>Ödəniş<br>qapıda</div><div>Rahat<br>sifariş</div></div>
-<div class="promo">2 məhsul −10% · 3+ məhsul −15%</div>
+<div class="band"><div></div></div>
 
 <main class="wrap">
-  <input id="q" type="search" placeholder="Məhsul axtar" aria-label="Məhsul axtar">
+  <input id="q" hidden type="search" placeholder="Məhsul axtar" aria-label="Məhsul axtar">
   <div class="chips" id="chips"></div>
-  <div class="bar"><span id="info"></span>
+  <div class="bar"><button id="filterBtn">☰ Filtr</button>
     <select id="sort" aria-label="Sırala">
-      <option value="">Standart sıralama</option>
-      <option value="up">Qiymət: ucuzdan bahaya</option>
-      <option value="down">Qiymət: bahadan ucuza</option>
+      <option value="">Sırala</option>
+      <option value="up">Ucuzdan bahaya</option>
+      <option value="down">Bahadan ucuza</option>
     </select>
   </div>
   <div class="grid" id="grid"></div>
@@ -83,37 +112,42 @@ dialog::backdrop{background:#0008}
 
 <script>
 const PHONE="994515667050";
-// MƏHSULLARI BURADA DƏYİŞ. old = endirimdən əvvəlki qiymət (yoxdursa 0). img = şəkil yolu.
+// MƏHSULLARI BURADA DƏYİŞ. old = köhnə qiymət (yoxdursa 0).
+// imgs = şəkillər, məsələn ["korset1.jpg","korset1b.jpg"]. colors = rəng adları (ilki kartda yazılır).
+const COLORS={"Qara":"#161616","Ağ":"#eae7e0","Bej":"#d3b89c","Qırmızı":"#7a1c27"};
 const P=[
- {name:"Bel korseti — qara",cat:"Korsetlər",price:35,old:45,img:""},
- {name:"Formalaşdırıcı korset — bej",cat:"Korsetlər",price:40,old:0,img:""},
- {name:"Krujevalı büstqalter — ağ",cat:"Büstqalterlər",price:22,old:0,img:""},
- {name:"Push-up büstqalter — qara",cat:"Büstqalterlər",price:25,old:30,img:""},
- {name:"Alt paltarı dəsti — qırmızı",cat:"Dəstlər",price:38,old:0,img:""},
- {name:"Pambıq trusi (3 ədəd)",cat:"Trusilər",price:15,old:0,img:""}
+ {name:"Bel korseti",cat:"Korsetlər",price:35,old:45,imgs:[],colors:["Qara","Bej"]},
+ {name:"Formalaşdırıcı korset",cat:"Korsetlər",price:40,old:0,imgs:[],colors:["Bej","Qara"]},
+ {name:"Krujevalı büstqalter",cat:"Büstqalterlər",price:22,old:0,imgs:[],colors:["Ağ","Qara"]},
+ {name:"Push-up büstqalter",cat:"Büstqalterlər",price:25,old:30,imgs:[],colors:["Qara","Ağ"]},
+ {name:"Alt paltarı dəsti",cat:"Dəstlər",price:38,old:0,imgs:[],colors:["Qırmızı","Qara"]},
+ {name:"Pambıq trusi (3 ədəd)",cat:"Trusilər",price:15,old:0,imgs:[],colors:["Ağ","Bej","Qara"]}
 ];
 const SIZES=["S","M","L","XL"];
 const $=id=>document.getElementById(id);
 const wa=t=>`https://wa.me/${PHONE}`+(t?`?text=${encodeURIComponent(t)}`:"");
 document.querySelectorAll(".walink").forEach(a=>{a.href=wa();a.target="_blank"});
-let cat="Hamısı",limit=24,cart=[];
+let cat="Hamısı",limit=24,cart=[],onlySale=false;
 const price=p=>p.old?`<s>${p.old} AZN</s><b>${p.price} AZN</b>`:`${p.price} AZN`;
-const pic=p=>`<div class="img" style="${p.img?`background-image:url('${p.img}')`:""}">${p.img?"":"Şəkil"}${p.old?`<span class="badge">−${Math.round((1-p.price/p.old)*100)}%</span>`:""}<span class="stock">Əldədir</span></div>`;
+const pic=p=>`<div class="img">${p.imgs.length?`<div class="slides">${p.imgs.map(u=>`<img src="${u}" alt="${p.name}" loading="lazy">`).join("")}</div>`:"Şəkil"}${p.old?`<span class="badge">−${Math.round((1-p.price/p.old)*100)}%</span>`:""}</div><div class="track"><i style="width:${100/Math.max(p.imgs.length,1)}%"></i></div>`;
+const info=p=>`<div class="brand">${p.cat}</div><h3>${p.name}</h3><div class="dots">${p.colors.map(c=>`<i style="background:${COLORS[c]}"></i>`).join("")}<span>${color&&p===P[sel]?color:p.colors[0]}</span></div><div class="price">${price(p)}</div>`;
+let sel,size,color="";
+const band=["Pulsuz çatdırılma","Ödəniş qapıda","2 məhsul −10% · 3+ −15%"].map(t=>`<span>${t}</span>·`).join("");
+document.querySelector(".band div").innerHTML=band.repeat(6);
 
 function draw(){
   $("chips").innerHTML=["Hamısı",...new Set(P.map(p=>p.cat))].map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
   const q=$("q").value.toLocaleLowerCase("az"),s=$("sort").value;
-  let l=P.filter(p=>(cat==="Hamısı"||p.cat===cat)&&p.name.toLocaleLowerCase("az").includes(q));
+  let l=P.filter(p=>(!onlySale||p.old)&&(cat==="Hamısı"||p.cat===cat)&&p.name.toLocaleLowerCase("az").includes(q));
   if(s)l.sort((a,b)=>s==="up"?a.price-b.price:b.price-a.price);
-  $("grid").innerHTML=l.slice(0,limit).map(p=>`<button class="card" data-i="${P.indexOf(p)}">${pic(p)}<h3>${p.name}</h3><div class="price">${price(p)}</div></button>`).join("")||"<p>Məhsul tapılmadı. Başqa söz yazın.</p>";
-  $("info").textContent=`${l.length} məhsul`;
+  color="";
+  $("grid").innerHTML=l.slice(0,limit).map(p=>`<div class="card" role="button" tabindex="0" data-i="${P.indexOf(p)}">${pic(p)}${info(p)}</div>`).join("")||"<p>Məhsul tapılmadı. Filtri dəyişin.</p>";
   $("more").hidden=l.length<=limit;
 }
 const open=html=>{$("dlg").innerHTML=`<button class="x" data-close aria-label="Bağla">×</button><div style="clear:both">${html}</div>`;if(!$("dlg").open)$("dlg").showModal()};
-let sel,size;
 function product(){
   const p=P[sel];
-  open(`${pic(p)}<h3>${p.name}</h3><div class="price">${price(p)}</div><div class="sizes">${SIZES.map(s=>`<button data-s="${s}" style="${s===size?"background:var(--fg);color:var(--bg)":""}">${s}</button>`).join("")}</div><button class="main" data-add>${size?"Səbətə əlavə et":"Ölçü seçin"}</button>`);
+  open(`${pic(p)}${info(p)}<div class="sizes">${p.colors.map(c=>`<button data-col="${c}" style="${c===color?"border-color:var(--fg);font-weight:700":""}">${c}</button>`).join("")}</div><div class="sizes">${SIZES.map(s=>`<button data-s="${s}" style="${s===size?"background:var(--fg);color:var(--bg)":""}">${s}</button>`).join("")}</div><button class="main" data-add>${size?"Səbətə əlavə et":"Ölçü seçin"}</button>`);
 }
 function totals(){
   const sum=cart.reduce((a,c)=>a+P[c.i].price,0),d=cart.length>=3?15:cart.length===2?10:0;
@@ -122,21 +156,28 @@ function totals(){
 function showCart(){
   if(!cart.length)return open("<p>Səbət boşdur. Məhsul seçin.</p>");
   const t=totals();
-  const msg="Salam! Sifariş vermək istəyirəm:\n"+cart.map(c=>`• ${P[c.i].name}, ölçü ${c.size} — ${P[c.i].price} AZN`).join("\n")+`\nYekun: ${t.total} AZN`+(t.d?` (−${t.d}%)`:"");
-  open(cart.map((c,n)=>`<div class="row"><span>${P[c.i].name} (${c.size})</span><span>${P[c.i].price} AZN <button data-rm="${n}" aria-label="Sil">×</button></span></div>`).join("")+`<div class="row"><b>Yekun${t.d?` (−${t.d}%)`:""}</b><b>${t.total} AZN</b></div><a class="main" target="_blank" href="${wa(msg)}">WhatsApp ilə sifariş et</a>`);
+  const msg="Salam! Sifariş vermək istəyirəm:\n"+cart.map(c=>`• ${P[c.i].name}, ${c.color}, ölçü ${c.size} — ${P[c.i].price} AZN`).join("\n")+`\nYekun: ${t.total} AZN`+(t.d?` (−${t.d}%)`:"");
+  open(cart.map((c,n)=>`<div class="row"><span>${P[c.i].name} (${c.color}, ${c.size})</span><span>${P[c.i].price} AZN <button data-rm="${n}" aria-label="Sil">×</button></span></div>`).join("")+`<div class="row"><b>Yekun${t.d?` (−${t.d}%)`:""}</b><b>${t.total} AZN</b></div><a class="main" target="_blank" href="${wa(msg)}">WhatsApp ilə sifariş et</a>`);
 }
 document.addEventListener("click",e=>{
-  const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
+  const b=e.target.closest("button,a,[data-i]");if(!b)return;const d=b.dataset;
   if(d.c){cat=d.c;limit=24;draw()}
-  else if(d.i){sel=+d.i;size="";product()}
+  else if(d.i){sel=+d.i;size="";color=P[sel].colors[0];product()}
   else if(d.s){size=d.s;product()}
-  else if("add" in d&&size){cart.push({i:sel,size});$("count").textContent=cart.length;showCart()}
-  else if(d.rm){cart.splice(+d.rm,1);$("count").textContent=cart.length;showCart()}
+  else if("add" in d&&size){cart.push({i:sel,size,color});$("count").textContent=cart.length;showCart()}
+  else if(d.rm){cart.splice(+d.rm,1);$("count").textContent=cart.length||"";showCart()}
   else if("close" in d)$("dlg").close();
+  else if(d.col){color=d.col;product()}
+  else if("sale" in d){onlySale=d.sale==="1";$("dlg").close();draw()}
+  else if(b.id==="filterBtn")open(`<button class="link" data-sale="0">Bütün məhsullar</button><button class="link" data-sale="1">Yalnız endirimdə olanlar</button>`);
+  else if(b.id==="searchBtn"){$("q").hidden=!$("q").hidden;$("q").focus()}
+  else if(b.id==="menuBtn")open(`<button class="link" id="rulesBtn">Sifariş qaydaları</button><a class="link" target="_blank" href="${wa()}">Bizimlə əlaqə</a>`);
   else if(b.id==="cartBtn")showCart();
   else if(b.id==="rulesBtn"){e.preventDefault();open("<h3>Sifariş qaydaları</h3><p>Məhsulu və ölçünü seçin, səbətə əlavə edin və WhatsApp ilə göndərin. Ödəniş qapıda edilir.</p>")}
   else if(b.id==="more"){limit+=24;draw()}
 });
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.i)e.target.click()});
+document.addEventListener("scroll",e=>{const t=e.target;if(t.className!=="slides")return;t.closest(".img").nextElementSibling.firstChild.style.marginLeft=t.scrollLeft/t.scrollWidth*100+"%"},true);
 $("q").oninput=$("sort").onchange=draw;
 draw();
 </script>
