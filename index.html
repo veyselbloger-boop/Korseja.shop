@@ -151,12 +151,12 @@ const COLORS={"Qara":"#161616","Bej":"#d3b89c","Qəhvəyi":"#6b4534"};
 const P=[
  {name:"Body korset (şortlu)",cat:"Body korset",price:59.9,old:95,imgs:["body1.jpg"],colors:["Qara"]},
  {name:"Body korset",cat:"Body korset",price:29.9,old:0,imgs:["body2.jpg"],colors:["Qəhvəyi"]},
- {name:"ANN CHERY maykalı korset",cat:"Maykalı korset",price:54.9,old:90,imgs:["maykali.jpg"],colors:["Qara"]},
- {name:"ANN CHERY bellik korset",cat:"Bel korseti",price:49.9,old:85,imgs:["bel.jpg"],colors:["Qara"]},
- {name:"Popo korseti (yastıqcıqlı dəst)",cat:"Popo korseti",price:24.9,old:0,imgs:["popo1.jpg"],colors:["Qara"]},
- {name:"Popo korseti (krujevalı)",cat:"Popo korseti",price:24.9,old:0,imgs:["popo2.jpg"],colors:["Bej"]},
- {name:"Dolama korset",cat:"Dolama korset",price:35,old:65,imgs:["dolama1.jpg","dolama2.jpg"],colors:["Qara"]},
- {name:"Body korset (alt qarmaqlı)",cat:"Body korset",price:35,old:0,imgs:["body3.jpg","body4.jpg"],colors:["Qara","Qəhvəyi","Bej"]}
+ {name:"Maykalı korset",brand:"ANN CHERY",cat:"Maykalı korset",price:54.9,old:90,imgs:["maykali.jpg"],colors:["Qara"]},
+ {name:"Bellik korset",brand:"ANN CHERY",cat:"Bel korseti",price:49.9,old:85,imgs:["bel.jpg"],colors:["Qara"]},
+ {name:"Popo korseti (yastıqcıqlı dəst)",brand:"ANN CHERY",cat:"Popo korseti",price:24.9,old:0,imgs:["popo1.jpg"],colors:["Qara"]},
+ {name:"Popo korseti (krujevalı)",brand:"ANN CHERY",cat:"Popo korseti",price:24.9,old:0,imgs:["popo2.jpg"],colors:["Bej"]},
+ {name:"Dolama korset",brand:"ANN CHERY",cat:"Dolama korset",std:true,price:35,old:65,imgs:["dolama1.jpg","dolama2.jpg"],colors:["Qara"]},
+ {name:"Body korset (alt qarmaqlı)",brand:"ANN CHERY",cat:"Body korset",price:35,old:0,imgs:["body3.jpg","body4.jpg"],colors:["Qara","Qəhvəyi","Bej"]}
 ];
 const SIZES=["S","M","L","XL","2XL","3XL"];
 const $=id=>document.getElementById(id);
@@ -166,7 +166,7 @@ let cat="Hamısı",limit=24,cart=[],onlySale=false;
 const azn=n=>n.toFixed(2)+" AZN";
 const price=p=>p.old?`<s>${azn(p.old)}</s><b>${azn(p.price)}</b>`:azn(p.price);
 const pic=p=>`<div class="img">${p.imgs.length?`<div class="slides">${p.imgs.map(u=>`<img src="${u}" alt="${p.name}" loading="lazy">`).join("")}</div>`:"Şəkil"}${p.old?`<span class="badge">−${Math.round((1-p.price/p.old)*100)}%</span>`:""}</div><div class="track"><i style="width:${100/Math.max(p.imgs.length,1)}%"></i></div>`;
-const info=p=>`<div class="brand">${p.cat}</div><h3>${p.name}</h3><div class="dots">${p.colors.map(c=>`<i style="background:${COLORS[c]}"></i>`).join("")}<span>${color&&p===P[sel]?color:p.colors[0]}</span></div><div class="price">${price(p)}</div>`;
+const info=p=>`<div class="brand">${p.brand||p.cat}</div><h3>${p.name}</h3><div class="dots">${p.colors.map(c=>`<i style="background:${COLORS[c]}"></i>`).join("")}<span>${color&&p===P[sel]?color:p.colors[0]}</span></div><div class="price">${price(p)}</div>`;
 let sel,size,color="",guide=false;
 const band=["Pulsuz çatdırılma","Ödəniş qapıda","2 məhsul −10% · 3+ −15%"].map(t=>`<span>${t}</span>·`).join("");
 document.querySelector(".band div").innerHTML=band.repeat(6);
@@ -201,13 +201,13 @@ function product(){
   const p=P[sel];
   const others=P.map((x,i)=>i).filter(i=>i!==sel).slice(0,4);
   open(`${pic(p)}
-  <div class="stockline">● Əldədir${p.imgs.length?'<button data-zoom>⤢ Böyüt</button>':""}</div>
-  <div class="brand">${p.cat}</div><div class="head"><h2>${p.name}</h2><div class="price">${price(p)}</div></div>
+  <div class="stockline">● Stokda var${p.imgs.length?'<button data-zoom>⤢ Böyüt</button>':""}</div>
+  <div class="brand">${p.brand||p.cat}</div><div class="head"><h2>${p.name}</h2><div class="price">${price(p)}</div></div>
   <p class="note">Ödəniş qapıda · Pulsuz çatdırılma</p>
   <div class="pick">Rəng: ${p.colors.map(c=>`<button class="dot${c===color?" on":""}" data-col="${c}" aria-label="${c}" style="background:${COLORS[c]}"></button>`).join("")}<b>${color}</b></div>
-  <div class="pick between">Ölçü:<button class="u" data-guide>Hansı ölçü mənə uyğundur?</button></div>
+  ${p.std?`<p class="pick">Ölçü: <b>Standart</b></p>`:`<div class="pick between">Ölçü:<button class="u" data-guide>Hansı ölçü mənə uyğundur?</button></div>
   <div class="sizes">${SIZES.map(s=>`<button class="${s===size?"on":""}" data-s="${s}">${s}</button>`).join("")}</div>
-  <div id="guide" ${guide?"":"hidden"}>${fields()}</div>
+  <div id="guide" ${guide?"":"hidden"}>${fields()}</div>`}
   <button class="main" data-add>${size?"Səbətə əlavə et":"Ölçü seçin"}</button>
   <div class="deal">2 məhsul <b>−10%</b> · 3+ məhsul <b>−15%</b></div>
   <a class="main ghost" data-direct target="_blank" href="${wa(directMsg())}">${WA} WhatsApp-da sifariş ver</a>
@@ -216,7 +216,7 @@ function product(){
   <details><summary>Bu məhsul haqqında</summary><p>${p.name}. Rənglər: ${p.colors.join(", ")}.</p></details>
   <details><summary>Çatdırılma və sifariş</summary><p>Sifariş WhatsApp ilə təsdiqlənir, ödəniş qapıda edilir. ${SHOP.delivery} ${SHOP.exchange}</p></details>
   <h4>Birlikdə sifariş verin</h4><p class="sale">2 məhsul alın, sifarişdən 10% endirim qazanın</p>
-  <div class="rail">${others.map(i=>`<button class="mini" data-i="${i}">${thumb(P[i])}<span><small>${P[i].cat}</small>${P[i].name}<b>${azn(P[i].price)}</b></span></button>`).join("")}</div>`,"full");
+  <div class="rail">${others.map(i=>`<button class="mini" data-i="${i}">${thumb(P[i])}<span><small>${P[i].brand||P[i].cat}</small>${P[i].name}<b>${azn(P[i].price)}</b></span></button>`).join("")}</div>`,"full");
 }
 const thumb=p=>p.imgs.length?`<img src="${p.imgs[0]}" alt="">`:"<i></i>";
 
@@ -229,8 +229,8 @@ function showCart(){
   <div class="track"><i style="width:${Math.min(n,3)/3*100}%"></i></div>
   <div class="steps"><b>${n} məhsul</b><span>2 · −10%</span><span>3+ · −15%</span></div>
   <p class="note">${n===1?"Daha 1 məhsul əlavə edin, 10% endirim qazanın.":n===2?"Daha 1 məhsul əlavə edin, endirim 15% olsun.":"15% endirim qazandınız."}</p>
-  ${cart.map((c,k)=>`<div class="item">${thumb(P[c.i])}<div><small>${P[c.i].cat}</small>${P[c.i].name}<div class="note">${c.color} · <b>${c.size}</b> · <button class="u" data-edit="${k}">dəyiş</button></div><div class="qty"><button data-q="${k}:-1" aria-label="Azalt">−</button>${c.q}<button data-q="${k}:1" aria-label="Artır">+</button></div></div><div class="right"><b>${azn(P[c.i].price*c.q)}</b><button class="u" data-rm="${k}">Sil</button></div></div>`).join("")}
-  ${sug.length?`<h4>Görünüşü tamamlayın</h4><div class="rail">${sug.map(i=>`<button class="mini" data-i="${i}">${thumb(P[i])}<span><small>${P[i].cat}</small>${P[i].name}<b>${azn(P[i].price)}</b><small>Birlikdə <em>${azn(after(sum+P[i].price,n+1))}</em></small></span></button>`).join("")}</div>`:""}
+  ${cart.map((c,k)=>`<div class="item">${thumb(P[c.i])}<div><small>${P[c.i].brand||P[c.i].cat}</small>${P[c.i].name}<div class="note">${c.color} · <b>${c.size}</b> · <button class="u" data-edit="${k}">dəyiş</button></div><div class="qty"><button data-q="${k}:-1" aria-label="Azalt">−</button>${c.q}<button data-q="${k}:1" aria-label="Artır">+</button></div></div><div class="right"><b>${azn(P[c.i].price*c.q)}</b><button class="u" data-rm="${k}">Sil</button></div></div>`).join("")}
+  ${sug.length?`<h4>Görünüşü tamamlayın</h4><div class="rail">${sug.map(i=>`<button class="mini" data-i="${i}">${thumb(P[i])}<span><small>${P[i].brand||P[i].cat}</small>${P[i].name}<b>${azn(P[i].price)}</b><small>Birlikdə <em>${azn(after(sum+P[i].price,n+1))}</em></small></span></button>`).join("")}</div>`:""}
   <div class="row"><b>Cəmi${rate(n)?` (−${rate(n)}%)`:""}</b><b class="big">${azn(total)}</b></div>
   <p class="note">Pulsuz çatdırılma · Ödəniş qapıda</p>${fields()}
   <a class="main" data-order target="_blank" href="${wa(orderMsg())}">${WA} WhatsApp-da sifariş göndər</a>`,"sheet");
@@ -245,7 +245,7 @@ document.addEventListener("input",e=>{
 document.addEventListener("click",e=>{
   const b=e.target.closest("button,a,[data-i]");if(!b)return;const d=b.dataset;
   if(d.c){cat=d.c;limit=24;draw()}
-  else if(d.i){sel=+d.i;size="";color=P[sel].colors[0];guide=false;$("dlg").close();product()}
+  else if(d.i){sel=+d.i;size=P[sel].std?"Standart":"";color=P[sel].colors[0];guide=false;$("dlg").close();product()}
   else if(d.s){size=d.s;product()}
   else if(d.col){color=d.col;product()}
   else if("guide" in d){guide=!guide;product()}
