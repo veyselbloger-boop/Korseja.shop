@@ -65,9 +65,10 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8}
 .bar button,.bar select{border:0;background:none;letter-spacing:.12em;text-transform:uppercase;font-size:12px;padding:6px 0}
 .grid{gap:40px 22px}
 .card{min-width:0}
-.img{background:none;aspect-ratio:1}
+.img{background:none;aspect-ratio:4/5}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;height:100%;scrollbar-width:none}
-.slides img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:start;mix-blend-mode:multiply}
+.slides img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:start;}
+.slides img[src="bel.jpg"],.slides img[src="dolama1.jpg"]{mix-blend-mode:multiply}
 .badge{left:auto;right:0;top:0;padding:6px 10px;border-radius:5px;font-size:12px}
 .track{height:2px;background:var(--line);margin:8px 0 14px}.track i{display:block;height:100%;background:var(--fg)}
 .brand{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
@@ -114,21 +115,25 @@ h3{font-size:14px;font-weight:400;margin:4px 0 10px}
 const PHONE="994515667050";
 // MƏHSULLARI BURADA DƏYİŞ. old = köhnə qiymət (yoxdursa 0).
 // imgs = şəkillər, məsələn ["korset1.jpg","korset1b.jpg"]. colors = rəng adları (ilki kartda yazılır).
-const COLORS={"Qara":"#161616","Ağ":"#eae7e0","Bej":"#d3b89c","Qırmızı":"#7a1c27"};
+// old = köhnə qiymət (yoxdursa 0). colors = rəng adları.
+const COLORS={"Qara":"#161616","Bej":"#d3b89c","Qəhvəyi":"#6b4534"};
 const P=[
- {name:"Bel korseti",cat:"Korsetlər",price:35,old:45,imgs:[],colors:["Qara","Bej"]},
- {name:"Formalaşdırıcı korset",cat:"Korsetlər",price:40,old:0,imgs:[],colors:["Bej","Qara"]},
- {name:"Krujevalı büstqalter",cat:"Büstqalterlər",price:22,old:0,imgs:[],colors:["Ağ","Qara"]},
- {name:"Push-up büstqalter",cat:"Büstqalterlər",price:25,old:30,imgs:[],colors:["Qara","Ağ"]},
- {name:"Alt paltarı dəsti",cat:"Dəstlər",price:38,old:0,imgs:[],colors:["Qırmızı","Qara"]},
- {name:"Pambıq trusi (3 ədəd)",cat:"Trusilər",price:15,old:0,imgs:[],colors:["Ağ","Bej","Qara"]}
+ {name:"Body korset (şortlu)",cat:"Body korset",price:59.9,old:95,imgs:["body1.jpg"],colors:["Qara"]},
+ {name:"Body korset",cat:"Body korset",price:29.9,old:0,imgs:["body2.jpg"],colors:["Qəhvəyi"]},
+ {name:"ANN CHERY maykalı korset",cat:"Maykalı korset",price:54.9,old:90,imgs:["maykali.jpg"],colors:["Qara"]},
+ {name:"ANN CHERY bellik korset",cat:"Bel korseti",price:49.9,old:85,imgs:["bel.jpg"],colors:["Qara"]},
+ {name:"Popo korseti (yastıqcıqlı dəst)",cat:"Popo korseti",price:24.9,old:0,imgs:["popo1.jpg"],colors:["Qara"]},
+ {name:"Popo korseti (krujevalı)",cat:"Popo korseti",price:24.9,old:0,imgs:["popo2.jpg"],colors:["Bej"]},
+ {name:"Dolama korset",cat:"Dolama korset",price:35,old:65,imgs:["dolama1.jpg","dolama2.jpg"],colors:["Qara"]},
+ {name:"Body korset (alt qarmaqlı)",cat:"Body korset",price:35,old:0,imgs:["body3.jpg","body4.jpg"],colors:["Qara","Qəhvəyi","Bej"]}
 ];
 const SIZES=["S","M","L","XL"];
 const $=id=>document.getElementById(id);
 const wa=t=>`https://wa.me/${PHONE}`+(t?`?text=${encodeURIComponent(t)}`:"");
 document.querySelectorAll(".walink").forEach(a=>{a.href=wa();a.target="_blank"});
 let cat="Hamısı",limit=24,cart=[],onlySale=false;
-const price=p=>p.old?`<s>${p.old} AZN</s><b>${p.price} AZN</b>`:`${p.price} AZN`;
+const azn=n=>n.toFixed(2)+" AZN";
+const price=p=>p.old?`<s>${azn(p.old)}</s><b>${azn(p.price)}</b>`:azn(p.price);
 const pic=p=>`<div class="img">${p.imgs.length?`<div class="slides">${p.imgs.map(u=>`<img src="${u}" alt="${p.name}" loading="lazy">`).join("")}</div>`:"Şəkil"}${p.old?`<span class="badge">−${Math.round((1-p.price/p.old)*100)}%</span>`:""}</div><div class="track"><i style="width:${100/Math.max(p.imgs.length,1)}%"></i></div>`;
 const info=p=>`<div class="brand">${p.cat}</div><h3>${p.name}</h3><div class="dots">${p.colors.map(c=>`<i style="background:${COLORS[c]}"></i>`).join("")}<span>${color&&p===P[sel]?color:p.colors[0]}</span></div><div class="price">${price(p)}</div>`;
 let sel,size,color="";
@@ -156,8 +161,8 @@ function totals(){
 function showCart(){
   if(!cart.length)return open("<p>Səbət boşdur. Məhsul seçin.</p>");
   const t=totals();
-  const msg="Salam! Sifariş vermək istəyirəm:\n"+cart.map(c=>`• ${P[c.i].name}, ${c.color}, ölçü ${c.size} — ${P[c.i].price} AZN`).join("\n")+`\nYekun: ${t.total} AZN`+(t.d?` (−${t.d}%)`:"");
-  open(cart.map((c,n)=>`<div class="row"><span>${P[c.i].name} (${c.color}, ${c.size})</span><span>${P[c.i].price} AZN <button data-rm="${n}" aria-label="Sil">×</button></span></div>`).join("")+`<div class="row"><b>Yekun${t.d?` (−${t.d}%)`:""}</b><b>${t.total} AZN</b></div><a class="main" target="_blank" href="${wa(msg)}">WhatsApp ilə sifariş et</a>`);
+  const msg="Salam! Sifariş vermək istəyirəm:\n"+cart.map(c=>`• ${P[c.i].name}, ${c.color}, ölçü ${c.size} — ${azn(P[c.i].price)}`).join("\n")+`\nYekun: ${t.total} AZN`+(t.d?` (−${t.d}%)`:"");
+  open(cart.map((c,n)=>`<div class="row"><span>${P[c.i].name} (${c.color}, ${c.size})</span><span>${azn(P[c.i].price)} <button data-rm="${n}" aria-label="Sil">×</button></span></div>`).join("")+`<div class="row"><b>Yekun${t.d?` (−${t.d}%)`:""}</b><b>${t.total} AZN</b></div><a class="main" target="_blank" href="${wa(msg)}">WhatsApp ilə sifariş et</a>`);
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button,a,[data-i]");if(!b)return;const d=b.dataset;
