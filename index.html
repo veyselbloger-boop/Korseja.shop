@@ -149,7 +149,7 @@ const PHONE="994559665756";
 // MƏHSULLARI BURADA DƏYİŞ. old = köhnə qiymət (yoxdursa 0).
 // imgs = şəkillər, məsələn ["korset1.jpg","korset1b.jpg"]. colors = rəng adları (ilki kartda yazılır).
 // old = köhnə qiymət (yoxdursa 0). colors = rəng adları.
-const COLORS={"Qara":"#161616","Bej":"#d3b89c","Qəhvəyi":"#6b4534"};
+const COLORS={"Qara":"#161616","Çəhrayı":"#f1c1b4","Bej":"#d3b89c","Qəhvəyi":"#6b4534"};
 const P=[
  {name:"Body korset (şortlu)",cat:"Body korset",price:59.9,old:95,imgs:["body1.jpg"],colors:["Qara"]},
  {name:"Body korset",cat:"Body korset",price:29.9,old:0,imgs:["body2.jpg"],colors:["Qəhvəyi"]},
@@ -159,7 +159,8 @@ const P=[
  {name:"Popo korseti (krujevalı)",brand:"ANN CHERY",cat:"Popo korseti",price:24.9,old:0,imgs:["popo2.jpg"],colors:["Bej"]},
  {name:"Dolama korset",brand:"ANN CHERY",cat:"Dolama korset",std:true,price:35,old:65,imgs:["dolama1.jpg","dolama2.jpg"],colors:["Qara"]},
  {name:"Body korset (alt qarmaqlı)",brand:"ANN CHERY",cat:"Body korset",price:35,old:0,imgs:["body3.jpg","body4.jpg"],colors:["Qara","Qəhvəyi","Bej"]},
- {name:"Kürək korseti (duruş üçün)",cat:"Kürək korseti",price:25,old:0,imgs:["kurek.jpg"],colors:["Qara"]}
+ {name:"Kürək korseti (duruş üçün)",cat:"Kürək korseti",price:25,old:0,imgs:["kurek.jpg"],colors:["Qara"]},
+ {name:"Hamiləlik korseti",cat:"Hamiləlik və doğuşdan sonra",price:39.9,old:55,imgs:["hamile.jpg","dogusdan.jpg"],colors:["Çəhrayı","Bej"],info:"Bej rəngli model (2-ci şəkil) qarnı sıxır və yalnız doğuşdan sonra üçündür, hamiləlik zamanı taxmayın. İstifadədən əvvəl həkiminizlə məsləhətləşin."}
 ];
 const SIZES=["S","M","L","XL","2XL","3XL"];
 const $=id=>document.getElementById(id);
@@ -216,7 +217,7 @@ function product(){
   <a class="main ghost" data-direct target="_blank" href="${wa(directMsg())}">${WA} WhatsApp-da sifariş ver</a>
   <p class="note center">Məhsul və ölçü mesaja avtomatik əlavə olunur</p>
   <div class="perks"><div><b>Qapıda ödəniş</b>Kuryerə ödəyin</div><div><b>Pulsuz çatdırılma</b>${SHOP.delivery}</div>${SHOP.exchange?`<div><b>Dəyişdirmə</b>${SHOP.exchange}</div>`:""}</div>
-  <details><summary>Bu məhsul haqqında</summary><p>${p.name}. Rənglər: ${p.colors.join(", ")}.</p></details>
+  <details ${p.info?"open":""}><summary>Bu məhsul haqqında</summary><p>${p.name}. Rənglər: ${p.colors.join(", ")}.</p>${p.info?`<p><b>${p.info}</b></p>`:""}</details>
   <details><summary>Çatdırılma və sifariş</summary><p>Sifariş WhatsApp ilə təsdiqlənir, ödəniş qapıda edilir. ${SHOP.delivery} ${SHOP.exchange}</p></details>
   <h4>Birlikdə sifariş verin</h4><p class="sale">2 məhsul alın, sifarişdən 10% endirim qazanın</p>
   <div class="rail">${others.map(i=>`<button class="mini" data-i="${i}">${thumb(P[i])}<span><small>${P[i].brand||P[i].cat}</small>${P[i].name}<b>${azn(P[i].price)}</b></span></button>`).join("")}</div>`,"full");
