@@ -1,396 +1,144 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="az">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Korseja — Onlayn Mağaza</title>
-  <style>
-    :root {
-      --bg: #f6f6f4;
-      --surface: #ffffff;
-      --ink: #111111;
-      --muted: #666666;
-      --line: #e5e5e0;
-      --accent: #111111;
-      --accent-ink: #ffffff;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-    }
-
-    .topbar {
-      background: var(--ink);
-      color: var(--accent-ink);
-      text-align: center;
-      font-size: 12.5px;
-      padding: 8px 14px;
-      letter-spacing: 0.02em;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      font-weight: 800;
-      font-size: 20px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--ink);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      font-size: 14px;
-    }
-
-    .nav-links a {
-      color: var(--ink);
-      text-decoration: none;
-      opacity: 0.85;
-    }
-
-    .hero {
-      max-width: 1120px;
-      margin: 22px auto 0;
-      padding: 0 18px;
-    }
-
-    .hero-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 36px 24px;
-      display: grid;
-      gap: 16px;
-    }
-
-    .badge {
-      display: inline-block;
-      width: fit-content;
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      color: var(--muted);
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(28px, 5vw, 44px);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      margin: 0;
-      max-width: 560px;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--ink);
-      cursor: pointer;
-    }
-
-    .btn-primary { background: var(--ink); color: var(--accent-ink); }
-    .btn-ghost { background: transparent; color: var(--ink); }
-
-    section {
-      max-width: 1120px;
-      margin: 36px auto 0;
-      padding: 0 18px;
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    h2 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .chip.active {
-      background: var(--ink);
-      color: var(--accent-ink);
-      border-color: var(--ink);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .thumb {
-      aspect-ratio: 4 / 5;
-      background: #ecece7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 13px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .card-body {
-      padding: 14px;
-      display: grid;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .title-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-weight: 700;
-    }
-
-    .sizes {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .size-btn {
-      padding: 4px 9px;
-      font-size: 12px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: #fff;
-      cursor: pointer;
-    }
-
-    .size-btn.selected {
-      border-color: var(--ink);
-      background: var(--ink);
-      color: #fff;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .info-card h3 { margin: 0 0 6px; font-size: 16px; }
-    .info-card p { margin: 0; color: var(--muted); font-size: 14px; }
-
-    footer {
-      max-width: 1120px;
-      margin: 44px auto 32px;
-      padding: 20px 18px 0;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Korseja – korset və alt geyimləri</title>
+<meta name="description" content="Korseja – korset və qadın alt geyimləri. WhatsApp ilə sifariş.">
+<style>
+:root{--bg:#fff;--fg:#141414;--mute:#6f6f6f;--line:#e8e8e8;--soft:#f5f4f3;--sale:#c4233c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--fg:#f2f2f2;--mute:#a0a0a0;--line:#2b2b2b;--soft:#1d1d1d;--sale:#ff6b7f;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;background:none;border:1px solid var(--line)}
+button{cursor:pointer}
+.wrap{max-width:1200px;margin:auto;padding:0 14px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-size:21px;font-weight:800;letter-spacing:.22em}
+.top button{border:0;padding:8px}
+nav{display:flex;gap:22px;justify-content:center;padding-bottom:10px;font-size:13px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:12px 0;font-size:12px;border-bottom:1px solid var(--line)}
+.promo{background:var(--fg);color:var(--bg);text-align:center;padding:9px;font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0}
+.chips button{white-space:nowrap;border-radius:99px;padding:7px 15px}
+.chips .on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#q{width:100%;padding:10px 12px;margin-top:12px;border-radius:6px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mute);font-size:12px;margin-bottom:14px}
+.bar select{padding:7px;border-radius:6px;background:var(--bg);color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 10px}
+@media(min-width:800px){.grid{grid-template-columns:repeat(4,1fr);gap:32px 18px}}
+.card{cursor:pointer;border:0;text-align:left}
+.img{position:relative;aspect-ratio:4/5;background:var(--soft) center/cover;display:grid;place-items:center;color:var(--mute);font-size:12px}
+.badge{position:absolute;top:8px;left:8px;background:var(--sale);color:#fff;padding:2px 7px;font-size:11px;font-weight:700}
+.stock{position:absolute;bottom:8px;left:8px;background:var(--bg);color:var(--fg);padding:2px 7px;font-size:11px}
+h3{font-size:13px;font-weight:500;margin:8px 0 2px}
+.price{font-weight:700}.price s{color:var(--mute);font-weight:400;margin-right:6px}.price b{color:var(--sale)}
+.more{display:block;margin:30px auto;padding:12px 30px;border-color:var(--fg)}
+footer{border-top:1px solid var(--line);text-align:center;padding:30px 14px 90px;color:var(--mute);line-height:2}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:#25d366;color:#08351a;padding:12px 18px;border-radius:99px;font-weight:700;z-index:4}
+dialog{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;width:min(420px,94vw);max-height:90vh;margin:auto;padding:16px}
+dialog::backdrop{background:#0008}
+.sizes{display:flex;gap:8px;margin:12px 0}.sizes button{padding:8px 14px}
+.main{display:block;width:100%;padding:13px;background:var(--fg);color:var(--bg);text-align:center;font-weight:700;margin-top:10px;border:0}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.x{float:right;border:0;font-size:20px;margin-bottom:8px}
+</style>
 </head>
 <body>
-  <div class="topbar">Bakı və bölgələrə çatdırılma • Sifarişlər birbaşa WhatsApp üzərindən</div>
+<header><div class="wrap">
+  <div class="top">
+    <a class="logo" href="#">KORSEJA</a>
+    <button id="cartBtn">Səbət (<span id="count">0</span>)</button>
+  </div>
+  <nav><a href="#rules" id="rulesBtn">Sifariş qaydaları</a><a class="walink">Bizimlə əlaqə</a></nav>
+</div></header>
 
-  <header>
-    <div class="nav">
-      <a class="brand" href="#">KORSEJA</a>
-      <nav class="nav-links">
-        <a href="#katalog">Katalog</a>
-        <a href="#sertler">Çatdırılma və Qaytarma</a>
-        <a href="#elaqe">Əlaqə</a>
-      </nav>
-    </div>
-  </header>
+<div class="wrap trust"><div>Pulsuz<br>çatdırılma</div><div>Ödəniş<br>qapıda</div><div>Rahat<br>sifariş</div></div>
+<div class="promo">2 məhsul −10% · 3+ məhsul −15%</div>
 
-  <main>
-    <div class="hero">
-      <div class="hero-box">
-        <span class="badge">Yeni Kolleksiya • korseja.shop</span>
-        <h1>Minimalist forma, gündəlik rahatlıq.</h1>
-        <p>Korseja vitrinində bəyəndiyin modeli və ölçünü seç, bir toxunuşla WhatsApp üzərindən sifarişini təsdiqlə.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#katalog">Kataloqa bax</a>
-          <a class="btn btn-ghost" href="https://wa.me/994515667050?text=Salam%2C%20Korseja%20sayt%C4%B1ndan%20yaz%C4%B1ram." target="_blank" rel="noopener">WhatsApp: +994 51 566 70 50</a>
-        </div>
-      </div>
-    </div>
+<main class="wrap">
+  <input id="q" type="search" placeholder="Məhsul axtar" aria-label="Məhsul axtar">
+  <div class="chips" id="chips"></div>
+  <div class="bar"><span id="info"></span>
+    <select id="sort" aria-label="Sırala">
+      <option value="">Standart sıralama</option>
+      <option value="up">Qiymət: ucuzdan bahaya</option>
+      <option value="down">Qiymət: bahadan ucuza</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+  <button class="more" id="more">Daha çox göstər</button>
+</main>
 
-    <section id="katalog">
-      <div class="section-head">
-        <h2>Seçilmiş modellər</h2>
-        <div class="filters">
-          <button class="chip active" data-filter="all">Hamısı</button>
-          <button class="chip" data-filter="korset">Korset</button>
-          <button class="chip" data-filter="body">Body</button>
-        </div>
-      </div>
-      <div class="grid" id="productGrid"></div>
-    </section>
+<footer>
+  <div class="logo">KORSEJA</div>
+  <div>2 məhsul −10% · 3+ məhsul −15%</div>
+  <div><a class="walink">+994 51 566 70 50</a></div>
+  <div>© 2027 Korseja. Bütün hüquqlar qorunur.</div>
+</footer>
+<a class="wa walink">WhatsApp</a>
+<dialog id="dlg"></dialog>
 
-    <section id="sertler">
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>Çatdırılma</h3>
-          <p>Kuryer və poçt ilə göndəriş. Dəqiq vaxt və ödəniş üsulu WhatsApp-da razılaşdırılır.</p>
-        </div>
-        <div class="info-card">
-          <h3>Dəyişmə və Qaytarma</h3>
-          <p>Etiketi zədələnməmiş və istifadə olunmamış məhsullar üçün şərtləri sifariş zamanı dəqiqləşdirin.</p>
-        </div>
-        <div class="info-card" id="elaqe">
-          <h3>Əlaqə</h3>
-          <p>WhatsApp / Zəng: <a href="https://wa.me/994515667050" style="color:inherit;">+994 51 566 70 50</a></p>
-        </div>
-      </div>
-    </section>
-  </main>
+<script>
+const PHONE="994515667050";
+// MƏHSULLARI BURADA DƏYİŞ. old = endirimdən əvvəlki qiymət (yoxdursa 0). img = şəkil yolu.
+const P=[
+ {name:"Bel korseti — qara",cat:"Korsetlər",price:35,old:45,img:""},
+ {name:"Formalaşdırıcı korset — bej",cat:"Korsetlər",price:40,old:0,img:""},
+ {name:"Krujevalı büstqalter — ağ",cat:"Büstqalterlər",price:22,old:0,img:""},
+ {name:"Push-up büstqalter — qara",cat:"Büstqalterlər",price:25,old:30,img:""},
+ {name:"Alt paltarı dəsti — qırmızı",cat:"Dəstlər",price:38,old:0,img:""},
+ {name:"Pambıq trusi (3 ədəd)",cat:"Trusilər",price:15,old:0,img:""}
+];
+const SIZES=["S","M","L","XL"];
+const $=id=>document.getElementById(id);
+const wa=t=>`https://wa.me/${PHONE}`+(t?`?text=${encodeURIComponent(t)}`:"");
+document.querySelectorAll(".walink").forEach(a=>{a.href=wa();a.target="_blank"});
+let cat="Hamısı",limit=24,cart=[];
+const price=p=>p.old?`<s>${p.old} AZN</s><b>${p.price} AZN</b>`:`${p.price} AZN`;
+const pic=p=>`<div class="img" style="${p.img?`background-image:url('${p.img}')`:""}">${p.img?"":"Şəkil"}${p.old?`<span class="badge">−${Math.round((1-p.price/p.old)*100)}%</span>`:""}<span class="stock">Əldədir</span></div>`;
 
-  <footer>
-    <span>© 2027 Korseja (korseja.shop)</span>
-    <span>+994 51 566 70 50</span>
-  </footer>
-
-  <script>
-    const PHONE = "994515667050";
-    const PRODUCTS = [
-      { id: 1, name: "Classic Sculpt Korset", category: "korset", price: "45 AZN", sizes: ["XS", "S", "M", "L"], img: "Şəkil əlavə edin (korset-1.jpg)" },
-      { id: 2, name: "Seamless Contour Body", category: "body", price: "39 AZN", sizes: ["S", "M", "L"], img: "Şəkil əlavə edin (body-1.jpg)" },
-      { id: 3, name: "Sculpt Strapless Korset", category: "korset", price: "49 AZN", sizes: ["XS", "S", "M"], img: "Şəkil əlavə edin (korset-2.jpg)" },
-      { id: 4, name: "Everyday Fit Body", category: "body", price: "35 AZN", sizes: ["S", "M", "L", "XL"], img: "Şəkil əlavə edin (body-2.jpg)" }
-    ];
-
-    const grid = document.getElementById("productGrid");
-    let activeFilter = "all";
-
-    function render() {
-      grid.innerHTML = "";
-      PRODUCTS.filter(p => activeFilter === "all" || p.category === activeFilter).forEach(p => {
-        let selectedSize = p.sizes[1] || p.sizes[0];
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="thumb">${p.img}</div>
-          <div class="card-body">
-            <div class="title-row"><span>${p.name}</span><span>${p.price}</span></div>
-            <div class="sizes">
-              ${p.sizes.map(s => `<button type="button" class="size-btn ${s === selectedSize ? "selected" : ""}" data-size="${s}">${s}</button>`).join("")}
-            </div>
-            <a class="btn btn-primary" target="_blank" rel="noopener">WhatsApp ilə sifariş</a>
-          </div>
-        `;
-
-        const link = card.querySelector("a");
-        const updateLink = () => {
-          const msg = encodeURIComponent(`Salam, Korseja saytından sifariş etmək istəyirəm: ${p.name} (${p.price}), ölçü: ${selectedSize}.`);
-          link.href = `https://wa.me/${PHONE}?text=${msg}`;
-        };
-        updateLink();
-
-        card.querySelectorAll(".size-btn").forEach(btn => {
-          btn.addEventListener("click", () => {
-            card.querySelectorAll(".size-btn").forEach(b => b.classList.remove("selected"));
-            btn.classList.add("selected");
-            selectedSize = btn.dataset.size;
-            updateLink();
-          });
-        });
-
-        grid.appendChild(card);
-      });
-    }
-
-    document.querySelectorAll(".chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-        chip.classList.add("active");
-        activeFilter = chip.dataset.filter;
-        render();
-      });
-    });
-
-    render();
-  </script>
+function draw(){
+  $("chips").innerHTML=["Hamısı",...new Set(P.map(p=>p.cat))].map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
+  const q=$("q").value.toLocaleLowerCase("az"),s=$("sort").value;
+  let l=P.filter(p=>(cat==="Hamısı"||p.cat===cat)&&p.name.toLocaleLowerCase("az").includes(q));
+  if(s)l.sort((a,b)=>s==="up"?a.price-b.price:b.price-a.price);
+  $("grid").innerHTML=l.slice(0,limit).map(p=>`<button class="card" data-i="${P.indexOf(p)}">${pic(p)}<h3>${p.name}</h3><div class="price">${price(p)}</div></button>`).join("")||"<p>Məhsul tapılmadı. Başqa söz yazın.</p>";
+  $("info").textContent=`${l.length} məhsul`;
+  $("more").hidden=l.length<=limit;
+}
+const open=html=>{$("dlg").innerHTML=`<button class="x" data-close aria-label="Bağla">×</button><div style="clear:both">${html}</div>`;if(!$("dlg").open)$("dlg").showModal()};
+let sel,size;
+function product(){
+  const p=P[sel];
+  open(`${pic(p)}<h3>${p.name}</h3><div class="price">${price(p)}</div><div class="sizes">${SIZES.map(s=>`<button data-s="${s}" style="${s===size?"background:var(--fg);color:var(--bg)":""}">${s}</button>`).join("")}</div><button class="main" data-add>${size?"Səbətə əlavə et":"Ölçü seçin"}</button>`);
+}
+function totals(){
+  const sum=cart.reduce((a,c)=>a+P[c.i].price,0),d=cart.length>=3?15:cart.length===2?10:0;
+  return{sum,d,total:(sum*(100-d)/100).toFixed(2)};
+}
+function showCart(){
+  if(!cart.length)return open("<p>Səbət boşdur. Məhsul seçin.</p>");
+  const t=totals();
+  const msg="Salam! Sifariş vermək istəyirəm:\n"+cart.map(c=>`• ${P[c.i].name}, ölçü ${c.size} — ${P[c.i].price} AZN`).join("\n")+`\nYekun: ${t.total} AZN`+(t.d?` (−${t.d}%)`:"");
+  open(cart.map((c,n)=>`<div class="row"><span>${P[c.i].name} (${c.size})</span><span>${P[c.i].price} AZN <button data-rm="${n}" aria-label="Sil">×</button></span></div>`).join("")+`<div class="row"><b>Yekun${t.d?` (−${t.d}%)`:""}</b><b>${t.total} AZN</b></div><a class="main" target="_blank" href="${wa(msg)}">WhatsApp ilə sifariş et</a>`);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
+  if(d.c){cat=d.c;limit=24;draw()}
+  else if(d.i){sel=+d.i;size="";product()}
+  else if(d.s){size=d.s;product()}
+  else if("add" in d&&size){cart.push({i:sel,size});$("count").textContent=cart.length;showCart()}
+  else if(d.rm){cart.splice(+d.rm,1);$("count").textContent=cart.length;showCart()}
+  else if("close" in d)$("dlg").close();
+  else if(b.id==="cartBtn")showCart();
+  else if(b.id==="rulesBtn"){e.preventDefault();open("<h3>Sifariş qaydaları</h3><p>Məhsulu və ölçünü seçin, səbətə əlavə edin və WhatsApp ilə göndərin. Ödəniş qapıda edilir.</p>")}
+  else if(b.id==="more"){limit+=24;draw()}
+});
+$("q").oninput=$("sort").onchange=draw;
+draw();
+</script>
 </body>
 </html>
