@@ -5,16 +5,392 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Korseja — Onlayn Mağaza</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; padding: 32px; text-align: center; background: #fafafa; color: #18181b; }
-    .card { max-width: 480px; margin: 40px auto; padding: 28px; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
-    .btn { display: inline-block; margin-top: 16px; padding: 12px 22px; background: #111; color: #fff; text-decoration: none; border-radius: 10px; }
+    :root {
+      --bg: #f6f6f4;
+      --surface: #ffffff;
+      --ink: #111111;
+      --muted: #666666;
+      --line: #e5e5e0;
+      --accent: #111111;
+      --accent-ink: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--ink);
+      color: var(--accent-ink);
+      text-align: center;
+      font-size: 12.5px;
+      padding: 8px 14px;
+      letter-spacing: 0.02em;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      opacity: 0.85;
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 22px auto 0;
+      padding: 0 18px;
+    }
+
+    .hero-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 36px 24px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--ink); color: var(--accent-ink); }
+    .btn-ghost { background: transparent; color: var(--ink); }
+
+    section {
+      max-width: 1120px;
+      margin: 36px auto 0;
+      padding: 0 18px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    h2 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: var(--accent-ink);
+      border-color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb {
+      aspect-ratio: 4 / 5;
+      background: #ecece7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .sizes {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .size-btn {
+      padding: 4px 9px;
+      font-size: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .size-btn.selected {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .info-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .info-card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    footer {
+      max-width: 1120px;
+      margin: 44px auto 32px;
+      padding: 20px 18px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Korseja</h1>
-    <p>Saytımız yenilənir və tezliklə tam kataloqla aktiv olacaq.</p>
-    <a class="btn" href="https://wa.me/994000000000">WhatsApp ilə sifariş</a>
-  </div>
+  <div class="topbar">Bakı və bölgələrə çatdırılma • Sifarişlər birbaşa WhatsApp üzərindən</div>
+
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">KORSEJA</a>
+      <nav class="nav-links">
+        <a href="#katalog">Katalog</a>
+        <a href="#sertler">Çatdırılma və Qaytarma</a>
+        <a href="#elaqe">Əlaqə</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-box">
+        <span class="badge">Yeni Kolleksiya • korseja.shop</span>
+        <h1>Minimalist forma, gündəlik rahatlıq.</h1>
+        <p>Korseja vitrinində bəyəndiyin modeli və ölçünü seç, bir toxunuşla WhatsApp üzərindən sifarişini təsdiqlə.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#katalog">Kataloqa bax</a>
+          <a class="btn btn-ghost" href="https://wa.me/994515667050?text=Salam%2C%20Korseja%20sayt%C4%B1ndan%20yaz%C4%B1ram." target="_blank" rel="noopener">WhatsApp: +994 51 566 70 50</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="katalog">
+      <div class="section-head">
+        <h2>Seçilmiş modellər</h2>
+        <div class="filters">
+          <button class="chip active" data-filter="all">Hamısı</button>
+          <button class="chip" data-filter="korset">Korset</button>
+          <button class="chip" data-filter="body">Body</button>
+        </div>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section id="sertler">
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Çatdırılma</h3>
+          <p>Kuryer və poçt ilə göndəriş. Dəqiq vaxt və ödəniş üsulu WhatsApp-da razılaşdırılır.</p>
+        </div>
+        <div class="info-card">
+          <h3>Dəyişmə və Qaytarma</h3>
+          <p>Etiketi zədələnməmiş və istifadə olunmamış məhsullar üçün şərtləri sifariş zamanı dəqiqləşdirin.</p>
+        </div>
+        <div class="info-card" id="elaqe">
+          <h3>Əlaqə</h3>
+          <p>WhatsApp / Zəng: <a href="https://wa.me/994515667050" style="color:inherit;">+994 51 566 70 50</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2027 Korseja (korseja.shop)</span>
+    <span>+994 51 566 70 50</span>
+  </footer>
+
+  <script>
+    const PHONE = "994515667050";
+    const PRODUCTS = [
+      { id: 1, name: "Classic Sculpt Korset", category: "korset", price: "45 AZN", sizes: ["XS", "S", "M", "L"], img: "Şəkil əlavə edin (korset-1.jpg)" },
+      { id: 2, name: "Seamless Contour Body", category: "body", price: "39 AZN", sizes: ["S", "M", "L"], img: "Şəkil əlavə edin (body-1.jpg)" },
+      { id: 3, name: "Sculpt Strapless Korset", category: "korset", price: "49 AZN", sizes: ["XS", "S", "M"], img: "Şəkil əlavə edin (korset-2.jpg)" },
+      { id: 4, name: "Everyday Fit Body", category: "body", price: "35 AZN", sizes: ["S", "M", "L", "XL"], img: "Şəkil əlavə edin (body-2.jpg)" }
+    ];
+
+    const grid = document.getElementById("productGrid");
+    let activeFilter = "all";
+
+    function render() {
+      grid.innerHTML = "";
+      PRODUCTS.filter(p => activeFilter === "all" || p.category === activeFilter).forEach(p => {
+        let selectedSize = p.sizes[1] || p.sizes[0];
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="thumb">${p.img}</div>
+          <div class="card-body">
+            <div class="title-row"><span>${p.name}</span><span>${p.price}</span></div>
+            <div class="sizes">
+              ${p.sizes.map(s => `<button type="button" class="size-btn ${s === selectedSize ? "selected" : ""}" data-size="${s}">${s}</button>`).join("")}
+            </div>
+            <a class="btn btn-primary" target="_blank" rel="noopener">WhatsApp ilə sifariş</a>
+          </div>
+        `;
+
+        const link = card.querySelector("a");
+        const updateLink = () => {
+          const msg = encodeURIComponent(`Salam, Korseja saytından sifariş etmək istəyirəm: ${p.name} (${p.price}), ölçü: ${selectedSize}.`);
+          link.href = `https://wa.me/${PHONE}?text=${msg}`;
+        };
+        updateLink();
+
+        card.querySelectorAll(".size-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            card.querySelectorAll(".size-btn").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            selectedSize = btn.dataset.size;
+            updateLink();
+          });
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeFilter = chip.dataset.filter;
+        render();
+      });
+    });
+
+    render();
+  </script>
 </body>
 </html>
