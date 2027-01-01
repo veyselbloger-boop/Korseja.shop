@@ -89,7 +89,7 @@ h2{font-size:18px;font-weight:400}h4{text-transform:uppercase;letter-spacing:.12
 .pick{display:flex;align-items:center;gap:12px;margin:14px 0;flex-wrap:wrap}.between{justify-content:space-between}
 .u{border:0;text-decoration:underline;padding:0;font-size:12px}
 .dot{width:36px;height:36px;border-radius:50%}.dot.on{outline:2px solid var(--fg);outline-offset:3px}
-.sizes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.sizes button{padding:12px 0;border-radius:8px}.sizes .on{background:var(--fg);color:var(--bg)}
+.sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sizes button{padding:12px 0;border-radius:8px}.sizes .on{background:var(--fg);color:var(--bg)}
 .main{border-radius:10px;text-transform:uppercase;letter-spacing:.08em;padding:15px}
 .ghost{background:none;color:var(--fg);border:1.5px solid var(--fg);text-transform:none;letter-spacing:0}
 .deal{background:var(--band);text-align:center;padding:10px;border-radius:0 0 10px 10px;font-size:12px}.deal b,.sale,em{color:var(--sale);font-style:normal}
@@ -110,6 +110,8 @@ small{display:block;text-transform:uppercase;letter-spacing:.1em;font-weight:700
 #count:not(:empty){background:var(--fg);color:var(--bg);border-radius:99px;min-width:16px;text-align:center}
 .instock{color:#17803d;font-weight:600}
 .price s,.price b{white-space:nowrap;display:inline-block}
+*{-webkit-tap-highlight-color:transparent}
+dialog:focus,dialog:focus-visible,button:focus:not(:focus-visible),a:focus:not(:focus-visible),[data-i]:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:none}
 </style>
 </head>
 <body>
@@ -149,7 +151,7 @@ const PHONE="994559665756";
 // MƏHSULLARI BURADA DƏYİŞ. old = köhnə qiymət (yoxdursa 0).
 // imgs = şəkillər, məsələn ["korset1.jpg","korset1b.jpg"]. colors = rəng adları (ilki kartda yazılır).
 // old = köhnə qiymət (yoxdursa 0). colors = rəng adları.
-const COLORS={"Qara":"#161616","Çəhrayı":"#f1c1b4","Bej":"#d3b89c","Qəhvəyi":"#6b4534"};
+const COLORS={"Qara":"#161616","Tünd çəhrayı":"#f0327f","Çəhrayı":"#f1c1b4","Bej":"#d3b89c","Qəhvəyi":"#6b4534"};
 const P=[
  {name:"Body korset (şortlu)",cat:"Body korset",price:59.9,old:95,imgs:["body1.jpg"],colors:["Qara"]},
  {name:"Body korset",cat:"Body korset",price:29.9,old:0,imgs:["body2.jpg"],colors:["Qəhvəyi"]},
@@ -160,9 +162,12 @@ const P=[
  {name:"Dolama korset",brand:"ANN CHERY",cat:"Dolama korset",std:true,price:35,old:65,imgs:["dolama1.jpg","dolama2.jpg"],colors:["Qara"]},
  {name:"Body korset (alt qarmaqlı)",brand:"ANN CHERY",cat:"Body korset",price:35,old:0,imgs:["body3.jpg","body4.jpg"],colors:["Qara","Qəhvəyi","Bej"]},
  {name:"Kürək korseti (duruş üçün)",cat:"Kürək korseti",price:25,old:0,imgs:["kurek.jpg"],colors:["Qara"]},
- {name:"Hamiləlik korseti",cat:"Hamiləlik və doğuşdan sonra",price:39.9,old:55,imgs:["hamile.jpg","dogusdan.jpg"],colors:["Çəhrayı","Bej"],info:"Bej rəngli model (2-ci şəkil) qarnı sıxır və yalnız doğuşdan sonra üçündür, hamiləlik zamanı taxmayın. İstifadədən əvvəl həkiminizlə məsləhətləşin."}
+ {name:"Hamiləlik korseti",cat:"Hamiləlik və doğuşdan sonra",price:39.9,old:55,imgs:["hamile.jpg","dogusdan.jpg"],colors:["Çəhrayı","Bej"],info:"Bej rəngli model (2-ci şəkil) qarnı sıxır və yalnız doğuşdan sonra üçündür, hamiləlik zamanı taxmayın. İstifadədən əvvəl həkiminizlə məsləhətləşin."},
+ {name:"Yüksək belli korset şort",cat:"Korset şort",price:25,old:40,imgs:["sort1.jpg","sort2.jpg","sort3.jpg"],colors:["Bej","Qara"]},
+ {name:"Döş lenti (boob tape)",cat:"Aksesuar",std:true,price:12,old:0,imgs:["lent1.jpg","lent2.jpg"],colors:["Bej"],info:"Əvvəlcə dərinin kiçik sahəsində yoxlayın. Qıcıqlanmış və ya zədəli dəriyə yapışdırmayın."},
+ {name:"Üz korseti",cat:"Aksesuar",std:true,price:20,old:0,imgs:["uz1.jpg","uz2.jpg","uz3.jpg","uz4.jpg"],colors:["Tünd çəhrayı"],info:"Çox sıx bağlamayın. Nəfəs almaq çətinləşsə, ağrı və ya qıcıqlanma olsa, dərhal çıxarın."}
 ];
-const SIZES=["S","M","L","XL","2XL","3XL"];
+const SIZES=["S","M","L","XL","2XL"];
 const $=id=>document.getElementById(id);
 const wa=t=>`https://wa.me/${PHONE}`+(t?`?text=${encodeURIComponent(t)}`:"");
 document.querySelectorAll(".walink").forEach(a=>{a.href=wa();a.target="_blank"});
@@ -188,7 +193,7 @@ function draw(){
 const SHOP={delivery:"",exchange:""}; // məs: delivery:"Bakı: 1-2 gün", exchange:"..."
 const body={boy:"",ceki:"",bel:""};
 const WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1zM9 8.5c0 3 3.5 6.5 6.5 6.5l1-1.5-2.5-1-1 1c-1-.5-2-1.500-2.500-2.500l1-1-1-2.500z"/></svg>';
-const open=(html,cls="")=>{const d=$("dlg"),y=d.className===cls&&d.open?d.scrollTop:0;d.className=cls;d.innerHTML=`<button class="x" data-close aria-label="Bağla">×</button><div class="inner">${html}</div>`;if(!d.open)d.showModal();d.scrollTop=y};
+const open=(html,cls="")=>{const d=$("dlg"),y=d.className===cls&&d.open?d.scrollTop:0;d.className=cls;d.innerHTML=`<button class="x" data-close aria-label="Bağla">×</button><div class="inner">${html}</div>`;if(!d.open)d.showModal();d.tabIndex=-1;d.focus({preventScroll:true});d.scrollTop=y};
 const cents=n=>Math.round(n*100);
 const rate=n=>n>=3?15:n===2?10:0;
 const count=()=>cart.reduce((a,c)=>a+c.q,0);
