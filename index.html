@@ -89,7 +89,7 @@ h2{font-size:18px;font-weight:400}h4{text-transform:uppercase;letter-spacing:.12
 .pick{display:flex;align-items:center;gap:12px;margin:14px 0;flex-wrap:wrap}.between{justify-content:space-between}
 .u{border:0;text-decoration:underline;padding:0;font-size:12px}
 .dot{width:36px;height:36px;border-radius:50%}.dot.on{outline:2px solid var(--fg);outline-offset:3px}
-.sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sizes button{padding:12px 0;border-radius:8px}.sizes .on{background:var(--fg);color:var(--bg)}
+.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}.sizes button{padding:12px 0;border-radius:8px}.sizes .on{background:var(--fg);color:var(--bg)}
 .main{border-radius:10px;text-transform:uppercase;letter-spacing:.08em;padding:15px}
 .ghost{background:none;color:var(--fg);border:1.5px solid var(--fg);text-transform:none;letter-spacing:0}
 .deal{background:var(--band);text-align:center;padding:10px;border-radius:0 0 10px 10px;font-size:12px}.deal b,.sale,em{color:var(--sale);font-style:normal}
@@ -156,7 +156,7 @@ const P=[
  {name:"Body korset (şortlu)",cat:"Body korset",price:59.9,old:95,imgs:["body1.jpg"],colors:["Qara"]},
  {name:"Body korset",cat:"Body korset",price:29.9,old:0,imgs:["body2.jpg"],colors:["Qəhvəyi"]},
  {name:"Maykalı korset",brand:"ANN CHERY",cat:"Maykalı korset",price:54.9,old:90,imgs:["maykali.jpg"],colors:["Qara"]},
- {name:"Bellik korset",brand:"ANN CHERY",cat:"Bel korseti",price:49.9,old:85,imgs:["bel.jpg"],colors:["Qara"]},
+ {name:"Bellik korset",sizes:["XS","S","M","L","XL","2XL"],brand:"ANN CHERY",cat:"Bel korseti",price:49.9,old:85,imgs:["bel.jpg","belbej1.jpg","belbej2.jpg"],colors:["Qara","Bej"]},
  {name:"Popo korseti (yastıqcıqlı dəst)",brand:"ANN CHERY",cat:"Popo korseti",price:24.9,old:0,imgs:["popo1.jpg"],colors:["Qara"]},
  {name:"Popo korseti (krujevalı)",brand:"ANN CHERY",cat:"Popo korseti",price:24.9,old:0,imgs:["popo2.jpg"],colors:["Bej"]},
  {name:"Dolama korset",brand:"ANN CHERY",cat:"Dolama korset",std:true,price:35,old:65,imgs:["dolama1.jpg","dolama2.jpg"],colors:["Qara"]},
@@ -165,7 +165,8 @@ const P=[
  {name:"Hamiləlik korseti",cat:"Hamiləlik və doğuşdan sonra",price:39.9,old:55,imgs:["hamile.jpg","dogusdan.jpg"],colors:["Çəhrayı","Bej"],info:"Bej rəngli model (2-ci şəkil) qarnı sıxır və yalnız doğuşdan sonra üçündür, hamiləlik zamanı taxmayın. İstifadədən əvvəl həkiminizlə məsləhətləşin."},
  {name:"Yüksək belli korset şort",cat:"Korset şort",price:25,old:40,imgs:["sort1.jpg","sort2.jpg","sort3.jpg"],colors:["Bej","Qara"]},
  {name:"Döş lenti (boob tape)",cat:"Aksesuar",std:true,price:12,old:0,imgs:["lent1.jpg","lent2.jpg"],colors:["Bej"],info:"Əvvəlcə dərinin kiçik sahəsində yoxlayın. Qıcıqlanmış və ya zədəli dəriyə yapışdırmayın."},
- {name:"Üz korseti",cat:"Aksesuar",std:true,price:20,old:0,imgs:["uz1.jpg","uz2.jpg","uz3.jpg","uz4.jpg"],colors:["Tünd çəhrayı"],info:"Çox sıx bağlamayın. Nəfəs almaq çətinləşsə, ağrı və ya qıcıqlanma olsa, dərhal çıxarın."}
+ {name:"Üz korseti",cat:"Aksesuar",std:true,price:20,old:0,imgs:["uz1.jpg","uz2.jpg","uz3.jpg","uz4.jpg"],colors:["Tünd çəhrayı"],info:"Çox sıx bağlamayın. Nəfəs almaq çətinləşsə, ağrı və ya qıcıqlanma olsa, dərhal çıxarın."},
+ {name:"İsti korset şalvar",cat:"Korset şalvar",price:28,old:0,imgs:["salvar1.jpg","salvar2.jpg","salvar3.jpg"],colors:["Qara","Qəhvəyi"]}
 ];
 const SIZES=["S","M","L","XL","2XL"];
 const $=id=>document.getElementById(id);
@@ -215,7 +216,7 @@ function product(){
   <p class="note">Ödəniş qapıda · Pulsuz çatdırılma</p>
   <div class="pick">Rəng: ${p.colors.map(c=>`<button class="dot${c===color?" on":""}" data-col="${c}" aria-label="${c}" style="background:${COLORS[c]}"></button>`).join("")}<b>${color}</b></div>
   ${p.std?`<p class="pick">Ölçü: <b>Standart</b></p>`:`<div class="pick between">Ölçü:<button class="u" data-guide>Hansı ölçü mənə uyğundur?</button></div>
-  <div class="sizes">${SIZES.map(s=>`<button class="${s===size?"on":""}" data-s="${s}">${s}</button>`).join("")}</div>
+  <div class="sizes">${(p.sizes||SIZES).map(s=>`<button class="${s===size?"on":""}" data-s="${s}">${s}</button>`).join("")}</div>
   <div id="guide" ${guide?"":"hidden"}>${fields()}</div>`}
   <button class="main" data-add>${size?"Səbətə əlavə et":"Ölçü seçin"}</button>
   <div class="deal">2 məhsul <b>−10%</b> · 3+ məhsul <b>−15%</b></div>
