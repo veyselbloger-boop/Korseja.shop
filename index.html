@@ -108,6 +108,8 @@ small{display:block;text-transform:uppercase;letter-spacing:.1em;font-weight:700
 .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
 .fields label{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:11px}.fields input{width:100%;min-width:0;border:0;font-size:16px;text-align:right}
 #count:not(:empty){background:var(--fg);color:var(--bg);border-radius:99px;min-width:16px;text-align:center}
+.instock{color:#17803d;font-weight:600}
+.price s,.price b{white-space:nowrap;display:inline-block}
 </style>
 </head>
 <body>
@@ -201,7 +203,7 @@ function product(){
   const p=P[sel];
   const others=P.map((x,i)=>i).filter(i=>i!==sel).slice(0,4);
   open(`${pic(p)}
-  <div class="stockline">● Stokda var${p.imgs.length?'<button data-zoom>⤢ Böyüt</button>':""}</div>
+  <div class="stockline"><span class="instock">● Stokda var</span>${p.imgs.length?'<button data-zoom>⤢ Böyüt</button>':""}</div>
   <div class="brand">${p.brand||p.cat}</div><div class="head"><h2>${p.name}</h2><div class="price">${price(p)}</div></div>
   <p class="note">Ödəniş qapıda · Pulsuz çatdırılma</p>
   <div class="pick">Rəng: ${p.colors.map(c=>`<button class="dot${c===color?" on":""}" data-col="${c}" aria-label="${c}" style="background:${COLORS[c]}"></button>`).join("")}<b>${color}</b></div>
